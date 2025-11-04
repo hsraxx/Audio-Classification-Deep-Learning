@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: audio-classification
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn AudioClassification.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.6
+      - key: DEBUG
+        value: False
+      - key: DJANGO_ALLOWED_HOSTS
+        value: ".onrender.com"
+    autoDeploy: false
